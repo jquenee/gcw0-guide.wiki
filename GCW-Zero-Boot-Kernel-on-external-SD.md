@@ -4,7 +4,7 @@
 ```
 git clone https://github.com/opendingux/jzboot
 cd jzboot
-make 
+make CROSS_COMPILE=mipsel-gcw0-linux-uclibc-
 ```
 Build UIBoot in STAGE1 mode
 ```
