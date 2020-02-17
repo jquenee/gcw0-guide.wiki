@@ -1,5 +1,6 @@
 # TODO: Step by step
-Build jzboot
+* Format external SD in FAT32
+* Build jzboot
 ```
 git clone https://github.com/opendingux/jzboot
 cd jzboot
