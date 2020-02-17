@@ -1,7 +1,17 @@
 TODO: Step by step
-
-- build jzboot (https://github.com/opendingux/jzboot)
-- build UBIBoot in STAGE1 mode (STAGE1_ONLY=y CONFIG=gcw0 make)
+Build jzboot
+```
+git clone https://github.com/opendingux/jzboot
+cd jzboot
+make 
+```
+Build UIBoot in STAGE1 mode
+```
+export PATH=/opt/gcw0-toolchain/usr/bin/:$PATH
+git clone https://github.com/gcwnow/UBIBoot.git
+cd UBIBoot
+make ARCH=mips CROSS_COMPILE=mipsel-gcw0-linux-uclibc- CONFIG=gcw0 STAGE1_ONLY=y
+```
 - Hardcode the kernel's command line in the kernel menuconfig: Kernel
 hacking -> mips Debugging -> Built-in kernel command line, and set the
 command line to "root=/dev/mmcblk0p1 rootfstype=vfat rootwait ro
