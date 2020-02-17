@@ -31,6 +31,18 @@ export PATH=/opt/gcw0-toolchain/usr/bin/:$PATH
 make ARCH=mips gcw0_defconfig
 make ARCH=mips CROSS_COMPILE=mipsel-gcw0-linux-uclibc- uzImage.bin
 ```
+Add device tree into boot kernel image
+```
+mv uzImage.bin uzImage.bin.org
+cat uzImage.bin.org ./arch/mips/boot/dts/ingenic/gcw0.dtb > uzImage.bin
+```
+* Copy bootloader and kernel in external SD
+* Boot the kernel
+```
+ssh od@10.1.1.2
+cd /media/EXTBOOT/
+sudo jzboot ubiboot.bin uzImage.bin
+```
 - When all of that is built, you can boot the kernel from USB by
 running "sudo jzboot ubiboot-stage1.bin vmlinuz.bin devicetree.dtb".
 Note that sometimes it doesn't work and you need to retry the command.
