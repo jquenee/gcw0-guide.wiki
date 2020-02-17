@@ -1,4 +1,4 @@
-TODO: Step by step
+# TODO: Step by step
 Build jzboot
 ```
 git clone https://github.com/opendingux/jzboot
