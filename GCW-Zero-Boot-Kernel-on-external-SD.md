@@ -12,11 +12,24 @@ git clone https://github.com/gcwnow/UBIBoot.git
 cd UBIBoot
 make ARCH=mips CROSS_COMPILE=mipsel-gcw0-linux-uclibc- CONFIG=gcw0 STAGE1_ONLY=y
 ```
-- Hardcode the kernel's command line in the kernel menuconfig: Kernel
-hacking -> mips Debugging -> Built-in kernel command line, and set the
-command line to "root=/dev/mmcblk0p1 rootfstype=vfat rootwait ro
-init=/mininit-syspart". (for external SD replace mmcblk0p1 with
-mmcblk1p1)
+Clone linux kernel
+```
+git clone --depth 1 -b jz-5.3-gcw0 https://github.com/OpenDingux/linux.git
+```
+Overwrite kernel's command line (external SD example)
+```
+cd linux
+vi ./arch/mips/configs/gcw0_defconfig
+CONFIG_CMDLINE="root=/dev/mmcblk1p1 rootfstype=vfat rootwait ro
+init=/mininit-syspart"
+CONFIG_CMDLINE_EXTEND=y
+```
+Build kernel
+```
+export PATH=/opt/gcw0-toolchain/usr/bin/:$PATH
+make ARCH=mips gcw0_defconfig
+make ARCH=mips CROSS_COMPILE=mipsel-gcw0-linux-uclibc- uzImage.bin
+```
 - When all of that is built, you can boot the kernel from USB by
 running "sudo jzboot ubiboot-stage1.bin vmlinuz.bin devicetree.dtb".
 Note that sometimes it doesn't work and you need to retry the command.
