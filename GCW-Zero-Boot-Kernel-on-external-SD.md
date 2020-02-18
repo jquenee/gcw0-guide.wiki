@@ -29,8 +29,7 @@ Overwrite kernel's command line (external SD example)
 ```
 cd linux
 vi ./arch/mips/configs/gcw0_defconfig
-CONFIG_CMDLINE="root=/dev/mmcblk1p1 rootfstype=vfat rootwait ro
-init=/mininit-syspart"
+CONFIG_CMDLINE="root=/dev/mmcblk1p1 rootfstype=vfat rootwait ro init=/mininit-syspart"
 CONFIG_CMDLINE_EXTEND=y
 ```
 Build kernel
