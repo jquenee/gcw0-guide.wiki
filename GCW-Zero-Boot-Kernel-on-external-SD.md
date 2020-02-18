@@ -2,6 +2,7 @@
 * Format external SD in FAT32
 * Add libusb to gcw0 toolchain
 ```
+export PATH=/opt/gcw0-toolchain/usr/bin/:$PATH
 git clone --depth 1 -b v1.0.23 https://github.com/libusb/libusb.git
 cd libusb
 ./autogen.sh
@@ -16,7 +17,6 @@ make CROSS_COMPILE=mipsel-gcw0-linux-uclibc- CFLAGS="-O2 -I/opt/gcw0-toolchain/u
 ```
 Build UIBoot in STAGE1 mode
 ```
-export PATH=/opt/gcw0-toolchain/usr/bin/:$PATH
 git clone https://github.com/gcwnow/UBIBoot.git
 cd UBIBoot
 make ARCH=mips CROSS_COMPILE=mipsel-gcw0-linux-uclibc- CONFIG=gcw0 STAGE1_ONLY=y
