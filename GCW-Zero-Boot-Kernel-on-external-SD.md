@@ -1,4 +1,6 @@
-# TODO: Step by step
+# Introduction
+TODO
+# External Boot step by step
 * Format external SD in FAT32
 * Build jzboot 
 ```
@@ -41,13 +43,8 @@ scp mininit-syspart od@10.1.1.2:/media/sdcard/
 scp rootfs.squashfs od@10.1.1.2:/media/sdcard/
 ```
 * Put GCW0 in USB mode (Power On + HOLD SELECT Button)
-* Boot the kernel
+* Boot the kernel from desktop
 ```
 cd jzboot
 sudo jzboot ubiboot-v20_mddr_512mb.bin uzImage.bin
 ```
-- When all of that is built, you can boot the kernel from USB by
-running "sudo jzboot ubiboot-stage1.bin vmlinuz.bin devicetree.dtb".
-Note that sometimes it doesn't work and you need to retry the command.
-If the devicetree is built-in you don't need to append the DTB file to
-the command line.
