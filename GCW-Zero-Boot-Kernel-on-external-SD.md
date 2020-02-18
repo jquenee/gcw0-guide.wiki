@@ -47,6 +47,9 @@ cat uzImage.bin.org ./arch/mips/boot/dts/ingenic/gcw0.dtb > uzImage.bin
   * jzboot
   * ubiboot-v20_mddr_512mb.bin
   * uzImage.bin
+  * modules.squashfs
+  * mininit-syspart
+  * rootfs.squashfs
 * Boot the kernel
 ```
 ssh od@10.1.1.2
