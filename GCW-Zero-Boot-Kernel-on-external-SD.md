@@ -1,19 +1,10 @@
 # TODO: Step by step
 * Format external SD in FAT32
-* Add libusb to gcw0 toolchain
-```
-export PATH=/opt/gcw0-toolchain/usr/bin/:$PATH
-git clone --depth 1 -b v1.0.23 https://github.com/libusb/libusb.git
-cd libusb
-./autogen.sh
-./configure --host=mipsel-gcw0-linux --prefix=/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc CC=/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc-gcc --enable-udev=false
-make install
-```
-* Build jzboot
+* Build jzboot 
 ```
 git clone https://github.com/opendingux/jzboot
 cd jzboot
-make CROSS_COMPILE=mipsel-gcw0-linux-uclibc- CFLAGS="-O2 -I/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc/include/" LDFLAGS="-R/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc/lib/ -L/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc/lib/"
+make
 ```
 Build UIBoot in STAGE1 mode
 ```
@@ -44,16 +35,15 @@ mv uzImage.bin uzImage.bin.org
 cat uzImage.bin.org ./arch/mips/boot/dts/ingenic/gcw0.dtb > uzImage.bin
 ```
 * Copy following binaries in external SD at root folder
-  * jzboot
-  * ubiboot-v20_mddr_512mb.bin
-  * uzImage.bin
-  * modules.squashfs
-  * mininit-syspart
-  * rootfs.squashfs
+```
+scp modules.squashfs od@10.1.1.2:/media/sdcard/
+scp mininit-syspart od@10.1.1.2:/media/sdcard/
+scp rootfs.squashfs od@10.1.1.2:/media/sdcard/
+```
+* Put GCW0 in USB mode (Power On + HOLD SELECT Button)
 * Boot the kernel
 ```
-ssh od@10.1.1.2
-cd /media/EXTBOOT/
+cd jzboot
 sudo jzboot ubiboot-v20_mddr_512mb.bin uzImage.bin
 ```
 - When all of that is built, you can boot the kernel from USB by
