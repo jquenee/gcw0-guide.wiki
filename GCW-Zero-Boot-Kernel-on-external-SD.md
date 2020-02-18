@@ -43,12 +43,15 @@ Add device tree into boot kernel image
 mv uzImage.bin uzImage.bin.org
 cat uzImage.bin.org ./arch/mips/boot/dts/ingenic/gcw0.dtb > uzImage.bin
 ```
-* Copy bootloader and kernel in external SD
+* Copy following binaries in external SD at root folder
+  * jzboot
+  * ubiboot-v20_mddr_512mb.bin
+  * uzImage.bin
 * Boot the kernel
 ```
 ssh od@10.1.1.2
 cd /media/EXTBOOT/
-sudo jzboot ubiboot.bin uzImage.bin
+sudo jzboot ubiboot-v20_mddr_512mb.bin uzImage.bin
 ```
 - When all of that is built, you can boot the kernel from USB by
 running "sudo jzboot ubiboot-stage1.bin vmlinuz.bin devicetree.dtb".
