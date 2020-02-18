@@ -1,10 +1,18 @@
 # TODO: Step by step
 * Format external SD in FAT32
+* Add libusb to gcw0 toolchain
+```
+git clone --depth 1 -b v1.0.23 https://github.com/libusb/libusb.git
+cd libusb
+./autogen.sh
+./configure --host=mipsel-gcw0-linux --prefix=/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc CC=/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc-gcc --enable-udev=false
+make install
+```
 * Build jzboot
 ```
 git clone https://github.com/opendingux/jzboot
 cd jzboot
-make CROSS_COMPILE=mipsel-gcw0-linux-uclibc-
+make CROSS_COMPILE=mipsel-gcw0-linux-uclibc- CFLAGS="-O2 -I/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc/include/" LDFLAGS="-R/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc/lib/ -L/opt/gcw0-toolchain/usr/bin/mipsel-gcw0-linux-uclibc/lib/"
 ```
 Build UIBoot in STAGE1 mode
 ```
