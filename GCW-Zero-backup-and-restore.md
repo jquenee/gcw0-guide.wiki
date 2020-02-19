@@ -1,4 +1,5 @@
-# Create mbr, system and data image backup
+# BACKUP
+## Option1: Create mbr, system and data image backup
 * Plug external SD Card (named GCW0 in our example)
 * Log in ssh to gcw0 device
 ```
@@ -36,16 +37,20 @@ file /media/GCW0/mbr.bin
 file /media/GCW0/system.bin
 file /media/GCW0/data.bin
 ```
-# Create full image internal SD backup
+## Option2: Create full image internal SD backup
 * Plug external SD Card (named GCW0 in our example)
 * Create the image
 ```
 ssh root@10.1.1.2
 dd if=/dev/mmcblk0 | gzip -c > /media/GCW0/gcw0-internal-sd.img.gz
 ```
-Restore the image
+# RESTORE
+## Option1
+See procedure https://github.com/gcwnow/ingenic-boot/wiki
+## Option2
+* open gcw device: https://www.youtube.com/watch?v=RDTiTtX1aYg
+* remove internal SD card
+* flash SD card with binary bootable image
 ```
-ssh root@10.1.1.2
-cd /media/GCW0/
 gunzip -c gcw0-internal-sd.img.gz | dd of=/dev/mmcblk0
 ```
