@@ -30,6 +30,12 @@ du -h /media/data # to figure out what must be the count value in dd command
 rm /media/GCW0/data.bin
 dd if=/dev/mmcblk0p2 of=/media/GCW0/data.bin bs=1M count=189
 ```
+* Check metadata info
+```
+file /media/GCW0/mbr.bin
+file /media/GCW0/system.bin
+file /media/GCW0/data.bin
+```
 # Create full image internal SD backup
 * Plug external SD Card (named GCW0 in our example)
 * Create the image
