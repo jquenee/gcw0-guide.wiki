@@ -42,7 +42,7 @@ scp modules.squashfs od@10.1.1.2:/media/sdcard/
 scp mininit-syspart od@10.1.1.2:/media/sdcard/
 scp rootfs.squashfs od@10.1.1.2:/media/sdcard/
 ```
-* Put GCW0 in USB mode (Power On + HOLD SELECT Button)
+* Put GCW0 in USB mode (Reset + hold SELECT Button)
 * Boot the kernel from desktop
 ```
 cd jzboot
