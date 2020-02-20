@@ -26,15 +26,6 @@ sudo chmod 777 /opt
 export CONFIG=gcw0
 ./rebuild.sh
 ```
-In case of this following compilation error
-```
-/opt/gcw0-toolchain/usr/mipsel-gcw0-linux-uclibc/sysroot/usr/include/EGL/eglplatform.h:134:10: fatal error: X11/Xlib.h: No such file or directory
-  134 | #include <X11/Xlib.h>
-```
-Edit the file eglplatform.h and add in header
-```
-#define EGL_NO_X11
-```
 Check rootfs.squashfs compression and structure
 ```
 unsquashfs -s ./output/images/rootfs.squashfs
