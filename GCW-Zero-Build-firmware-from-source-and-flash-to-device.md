@@ -17,11 +17,7 @@ sudo apt install python mercurial make gcc g++ patch git curl m4
 ```
 Clone buildroot OpenDingux repository
 ```
-git clone --depth 1 -b opendingux https://github.com/OpenDingux/buildroot.git
-```
-Update the configuration to use gzip instead of zstd
-```
-configs/od_gcw0_defconfig:BR2_TARGET_ROOTFS_SQUASHFS4_GZIP=y
+git clone --depth 1 -b opendingux https://github.com/jquenee/buildroot.git
 ```
 Start the compilation
 ```
