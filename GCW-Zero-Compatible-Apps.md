@@ -8,6 +8,9 @@
 * PSX : https://github.com/pcercuei/pcsx4all
 * Desemu : https://github.com/gameblabla/desmume-gcw0
 
+# Game
+* https://github.com/XProger/OpenLara/tree/master/src/platform/gcw0
+
 # OPK Repositories
 * http://prizma.bmstu.ru/~exmortis/opk/
 * http://www.gcw-zero.com/downloads
