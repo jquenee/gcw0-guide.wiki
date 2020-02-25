@@ -7,6 +7,7 @@
 * SMS : https://github.com/darth-llamah/sms_sdl
 * PSX : https://github.com/pcercuei/pcsx4all
 * Desemu : https://github.com/gameblabla/desmume-gcw0
+* Temper : https://github.com/gameblabla/temper/
 
 # Game
 * https://github.com/XProger/OpenLara/tree/master/src/platform/gcw0
