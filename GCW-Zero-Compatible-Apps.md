@@ -13,6 +13,7 @@
 * https://github.com/XProger/OpenLara/tree/master/src/platform/gcw0
 
 # OPK Repositories
+* https://boards.dingoonity.org/gcw-releases/gcw-zero-release-index/
 * http://prizma.bmstu.ru/~exmortis/opk/
 * http://www.gcw-zero.com/downloads
 * https://github.com/retrogamehandheld/OpenDingux (more RG350 than GCW0)
