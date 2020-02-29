@@ -13,6 +13,7 @@
 * https://github.com/XProger/OpenLara/tree/master/src/platform/gcw0
 
 # OPK Repositories
+* https://ozgur.kazancci.com/jutleys/02-GCW%20Zero/
 * https://boards.dingoonity.org/gcw-releases/gcw-zero-release-index/
 * http://prizma.bmstu.ru/~exmortis/opk/
 * http://www.gcw-zero.com/downloads
