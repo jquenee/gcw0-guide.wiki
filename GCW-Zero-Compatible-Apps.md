@@ -11,6 +11,7 @@
 
 # Game
 * https://github.com/XProger/OpenLara/tree/master/src/platform/gcw0
+* https://github.com/gameblabla/zeldapicross
 
 # OPK Repositories
 * https://ozgur.kazancci.com/jutleys/02-GCW%20Zero/
